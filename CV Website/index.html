@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tackie Opiang | Agriculture Technology Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        earth: {
+                            900: '#1C241E', // Deep Forest Charcoal
+                            800: '#2A362D', // Dark Moss
+                            700: '#3D4F41', // Olive Slate
+                            600: '#556B5A', // Sage
+                            500: '#788E7C', // Muted Leaf
+                            200: '#D6DDD7', // Soft Mist
+                            100: '#EAECE9', // Warm Stone
+                            50:  '#F6F5F0', // Off-White Cream
+                        },
+                        terracotta: {
+                            500: '#B56547', // Warm Earth Accent
+                            600: '#9A5035',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #556B5A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3D4F41;
+        }
+
+        /* Print Styles for CV Export */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-cv, #printable-cv * {
+                visibility: visible;
+            }
+            #printable-cv {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                padding: 20px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-earth-50 text-earth-900 font-sans antialiased selection:bg-earth-700 selection:text-earth-50">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-earth-900/95 backdrop-blur-md text-earth-50 border-b border-earth-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#" class="font-serif text-xl font-bold tracking-wide text-earth-50 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500"></span>
+                    TACKIE OPIANG
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-earth-200">
+                    <a href="#about" class="hover:text-white transition">About</a>
+                    <a href="#research" class="hover:text-white transition">Research</a>
+                    <a href="#academics" class="hover:text-white transition">Education & GPA</a>
+                    <a href="#skills" class="hover:text-white transition">Skills</a>
+                    <a href="#referees" class="hover:text-white transition">Referees</a>
+                    <button onclick="openCVModal()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white px-4 py-2 rounded-md transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-file-pdf"></i> View / Print CV
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-earth-200 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-earth-800 px-4 pt-2 pb-4 space-y-2 border-t border-earth-700">
+            <a href="#about" class="block py-2 text-earth-100 hover:text-white">About</a>
+            <a href="#research" class="block py-2 text-earth-100 hover:text-white">Research</a>
+            <a href="#academics" class="block py-2 text-earth-100 hover:text-white">Education & GPA</a>
+            <a href="#skills" class="block py-2 text-earth-100 hover:text-white">Skills</a>
+            <a href="#referees" class="block py-2 text-earth-100 hover:text-white">Referees</a>
+            <button onclick="openCVModal()" class="w-full text-left py-2 text-terracotta-500 font-semibold">
+                <i class="fa-solid fa-file-pdf mr-2"></i> View / Print CV
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-earth-900 text-earth-50 overflow-hidden py-20 lg:py-28">
+        <!-- Subtle Minimalist Silhouette SVG Background -->
+        <svg class="absolute bottom-0 right-0 w-full max-w-2xl opacity-10 pointer-events-none" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M400 400C400 250 520 120 680 80C640 190 580 280 480 340C560 310 660 290 760 310C650 370 520 400 400 400Z" fill="#EAECE9"/>
+            <path d="M220 400C260 280 350 200 450 180C410 260 340 340 220 400Z" fill="#788E7C"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-earth-800 border border-earth-700 text-earth-200 text-xs uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    Available for R&D and Agricultural Operations
+                </div>
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-earth-50 mb-4">
+                    Tackie Opiang
+                </h1>
+                <p class="text-xl sm:text-2xl text-earth-200 font-light mb-6">
+                    Agriculture Technology Undergraduate &bull; Data & GIS Analyst
+                </p>
+                <p class="text-earth-200/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                    "To apply my skills and talents to innovate, leave a lasting impact, and pursue a meaningful career in research and development and social innovation."
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="openCVModal()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-6 py-3 rounded-lg transition shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i> Open Interactive CV
+                    </button>
+                    <a href="#contact" class="bg-earth-800 hover:bg-earth-700 text-earth-50 border border-earth-600 font-medium px-6 py-3 rounded-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stats Banner -->
+    <section class="bg-earth-800 text-earth-100 border-y border-earth-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-earth-500">Peak Semester GPA</p>
+                    <p class="text-2xl font-serif font-bold text-earth-50">4.7 <span class="text-sm font-sans font-normal text-earth-200">/ 5.0</span></p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-earth-500">Academic Standing</p>
+                    <p class="text-2xl font-serif font-bold text-earth-50">All "Proceed"</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-earth-500">Home Province</p>
+                    <p class="text-2xl font-serif font-bold text-earth-50">Morobe, PNG</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-earth-500">Core Focus</p>
+                    <p class="text-2xl font-serif font-bold text-earth-50">Agri-Tech & R&D</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Personal Details Section -->
+    <section id="about" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-7">
+                <h2 class="font-serif text-3xl font-bold text-earth-900 mb-4">Profile & Background</h2>
+                <div class="w-16 h-1 bg-terracotta-500 mb-6"></div>
+                <p class="text-earth-700 leading-relaxed mb-4">
+                    Completed final-year undergraduate studies in <strong>Agriculture Technology</strong> at the Papua New Guinea University of Natural Resources and Environment (UNRE), spanning both the Popondetta Campus (2023–2025) and the Vudal Campus in East New Britain (2025–2026).
+                </p>
+                <p class="text-earth-700 leading-relaxed mb-6">
+                    Combining field agronomy with modern analytical tools—including GIS/GPS precision farming, statistical analysis in Python, R, and Excel, and technical project management—to solve complex agricultural challenges across Papua New Guinea.
+                </p>
+
+                <!-- Hobbies & Creative Pursuits -->
+                <h3 class="text-sm font-bold uppercase tracking-wider text-earth-600 mb-3">Beyond the Field</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-earth-100 text-earth-800 rounded-lg text-sm font-medium flex items-center gap-2 border border-earth-200">
+                        <i class="fa-solid fa-book-open text-terracotta-500"></i> Reading
+                    </span>
+                    <span class="px-4 py-2 bg-earth-100 text-earth-800 rounded-lg text-sm font-medium flex items-center gap-2 border border-earth-200">
+                        <i class="fa-solid fa-sliders text-terracotta-500"></i> Music Production
+                    </span>
+                    <span class="px-4 py-2 bg-earth-100 text-earth-800 rounded-lg text-sm font-medium flex items-center gap-2 border border-earth-200">
+                        <i class="fa-solid fa-film text-terracotta-500"></i> Video & Photo Editing
+                    </span>
+                </div>
+            </div>
+
+            <!-- Personal Details Card -->
+            <div class="lg:col-span-5 bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-earth-200">
+                <h3 class="font-serif text-xl font-bold text-earth-900 mb-5 pb-3 border-b border-earth-100">Personal Details</h3>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex justify-between">
+                        <span class="text-earth-600">Date of Birth</span>
+                        <span class="font-semibold text-earth-900">28th December 2003</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span class="text-earth-600">Home Province</span>
+                        <span class="font-semibold text-earth-900">Morobe Province</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span class="text-earth-600">Health Status</span>
+                        <span class="font-semibold text-earth-900">Young, strong and healthy</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span class="text-earth-600">Criminal Record</span>
+                        <span class="font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded">No criminal records</span>
+                    </li>
+                    <li class="flex justify-between items-center pt-2 border-t border-earth-100">
+                        <span class="text-earth-600">Phone / WhatsApp</span>
+                        <button onclick="copyText('+675 79202336', this)" class="font-semibold text-earth-900 hover:text-terracotta-500 transition flex items-center gap-1.5" title="Click to copy">
+                            +675 79202336 <i class="fa-regular fa-copy text-xs text-earth-500"></i>
+                        </button>
+                    </li>
+                    <li class="flex justify-between items-center">
+                        <span class="text-earth-600">Email</span>
+                        <button onclick="copyText('tackiedasen@gmail.com', this)" class="font-semibold text-earth-900 hover:text-terracotta-500 transition flex items-center gap-1.5" title="Click to copy">
+                            tackiedasen@gmail.com <i class="fa-regular fa-copy text-xs text-earth-500"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Final Year Research Project -->
+    <section id="research" class="py-16 bg-earth-100 border-y border-earth-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <span class="text-terracotta-600 font-semibold text-xs uppercase tracking-widest">Capstone Research</span>
+                    <h2 class="font-serif text-3xl font-bold text-earth-900 mt-1">Final Year Research Project</h2>
+                </div>
+                <span class="text-sm text-earth-600 mt-2 md:mt-0">East New Britain Province, Papua New Guinea</span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-earth-200">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-earth-900 text-earth-50 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-earth-900 leading-snug">
+                            Screening Trinitario Cocoa (<em>Theobroma cacao</em> L.) Clones for Disease Resistance and Flavour Quality in East New Britain Province, Papua New Guinea
+                        </h3>
+                        <p class="text-sm text-earth-600 mt-2">UNRE Vudal Campus &bull; Field Monitoring & Quantitative Evaluation</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Research Tabs -->
+                <div class="border-b border-earth-200 mb-6 flex gap-6 text-sm font-medium">
+                    <button onclick="switchResearchTab('overview')" id="tab-overview" class="research-tab pb-3 border-b-2 border-terracotta-500 text-earth-900 font-semibold transition">
+                        Project Scope
+                    </button>
+                    <button onclick="switchResearchTab('methodology')" id="tab-methodology" class="research-tab pb-3 border-b-2 border-transparent text-earth-600 hover:text-earth-900 transition">
+                        Methodology & Tools
+                    </button>
+                    <button onclick="switchResearchTab('impact')" id="tab-impact" class="research-tab pb-3 border-b-2 border-transparent text-earth-600 hover:text-earth-900 transition">
+                        Agronomic Significance
+                    </button>
+                </div>
+
+                <div id="content-overview" class="research-content fade-in text-earth-700 leading-relaxed">
+                    <p>
+                        Evaluated elite Trinitario cocoa clones in East New Britain Province to balance two critical commercial traits: resilience against destructive fungal pathogens and superior post-harvest flavour profiles required by specialty cocoa markets.
+                    </p>
+                </div>
+                <div id="content-methodology" class="research-content hidden fade-in text-earth-700 leading-relaxed">
+                    <p>
+                        Conducted structured field disease assessments, quantitative tissue measurement, and statistical variance analysis (ANOVA) using Excel, Python, and R to differentiate clonal performance across environmental conditions.
+                    </p>
+                </div>
+                <div id="content-impact" class="research-content hidden fade-in text-earth-700 leading-relaxed">
+                    <p>
+                        Provides actionable varietal selection insights for smallholder cocoa farmers and agricultural extension programs in Papua New Guinea, supporting sustainable yield protection alongside premium bean quality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Academic Performance -->
+    <section id="academics" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-bold text-earth-900 mb-2">Education & Academic Standing</h2>
+        <div class="w-16 h-1 bg-terracotta-500 mb-10"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Timeline -->
+            <div class="lg:col-span-7 space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-earth-200">
+                
+                <!-- Item 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-earth-50 bg-earth-900 text-earth-50 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-earth-200 shadow-sm">
+                        <span class="text-xs font-bold text-terracotta-600 uppercase">2025 – 2026</span>
+                        <h3 class="font-serif font-bold text-lg text-earth-900 mt-1">UNRE — Vudal Campus, East New Britain</h3>
+                        <p class="text-sm text-earth-600 mt-1">4th (Final Year) — Agriculture Technology</p>
+                        <p class="text-xs text-earth-500 mt-2">Continued Advanced Studies & Capstone Research</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-earth-50 bg-earth-700 text-earth-50 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-university text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-earth-200 shadow-sm">
+                        <span class="text-xs font-bold text-terracotta-600 uppercase">2023 – 2025</span>
+                        <h3 class="font-serif font-bold text-lg text-earth-900 mt-1">UNRE — Popondetta Campus</h3>
+                        <p class="text-sm text-earth-600 mt-1">University of Natural Resources and Environment</p>
+                        <p class="text-xs text-earth-500 mt-2">Achieved Best Semester GPA of 4.7 (Semester 2, 2023)</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-earth-50 bg-earth-500 text-earth-50 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-award text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-5 rounded-xl border border-earth-200 shadow-sm">
+                        <span class="text-xs font-bold text-earth-600 uppercase">2020 – 2022</span>
+                        <h3 class="font-serif font-bold text-lg text-earth-900 mt-1">Secondary Education Certificates</h3>
+                        <p class="text-sm text-earth-600 mt-1">Higher Education Grade 12 Certificate (2022)</p>
+                        <p class="text-sm text-earth-600">Grade 10 Certificate (2020)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Performance Highlights -->
+            <div class="lg:col-span-5 bg-earth-900 text-earth-50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold mb-6">Academic Highlights</h3>
+                    
+                    <!-- GPA Bars -->
+                    <div class="space-y-5 mb-8">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-earth-200">Best Semester GPA (Sem 2, 2023)</span>
+                                <span class="font-bold text-white">4.7 / 5.0</span>
+                            </div>
+                            <div class="w-full bg-earth-800 rounded-full h-2.5">
+                                <div class="bg-terracotta-500 h-2.5 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-earth-200">Lowest Semester GPA (Sem 1, 2026)</span>
+                                <span class="font-bold text-white">3.6 / 5.0</span>
+                            </div>
+                            <div class="w-full bg-earth-800 rounded-full h-2.5">
+                                <div class="bg-earth-500 h-2.5 rounded-full" style="width: 72%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-earth-800/80 rounded-xl border border-earth-700 mb-6">
+                        <p class="text-sm text-earth-100">
+                            <i class="fa-solid fa-circle-check text-green-400 mr-2"></i>
+                            <strong>Consistent Standing:</strong> All transcripts marked as <em>"Proceed"</em>; consistently ranked among top students in cohort.
+                        </p>
+                    </div>
+
+                    <h4 class="text-xs uppercase tracking-wider text-earth-500 font-bold mb-3">Strong Performance Subjects</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">ICT</span>
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">GIS / GPS Precision Farming</span>
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">Research Methodology</span>
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">Mathematics</span>
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">Physics</span>
+                        <span class="px-3 py-1 bg-earth-800 border border-earth-700 rounded-md text-xs text-earth-100">Communication Skills</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Skills Matrix -->
+    <section id="skills" class="py-16 bg-earth-100 border-y border-earth-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold text-earth-900">Technical & Analytical Skills</h2>
+                    <p class="text-sm text-earth-600 mt-1">Filter capabilities by domain</p>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterSkills('all')" class="skill-filter active px-4 py-1.5 rounded-full text-xs font-semibold bg-earth-900 text-white transition">All</button>
+                    <button onclick="filterSkills('data')" class="skill-filter px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-earth-700 border border-earth-200 hover:bg-earth-200 transition">Data & Coding</button>
+                    <button onclick="filterSkills('agri')" class="skill-filter px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-earth-700 border border-earth-200 hover:bg-earth-200 transition">Agri-Software & GIS</button>
+                    <button onclick="filterSkills('mgmt')" class="skill-filter px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-earth-700 border border-earth-200 hover:bg-earth-200 transition">Management</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="skills-grid">
+                <!-- Skill Card 1 -->
+                <div class="skill-card bg-white p-6 rounded-xl border border-earth-200 shadow-sm hover:shadow-md transition" data-category="data">
+                    <div class="w-10 h-10 rounded-lg bg-earth-100 text-earth-900 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-earth-900 mb-2">Data Analysis</h3>
+                    <p class="text-sm text-earth-600 leading-relaxed">
+                        Statistical modeling, experimental analysis, and data processing using <strong>Excel, Python, and R</strong>.
+                    </p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="skill-card bg-white p-6 rounded-xl border border-earth-200 shadow-sm hover:shadow-md transition" data-category="agri">
+                    <div class="w-10 h-10 rounded-lg bg-earth-100 text-earth-900 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-earth-900 mb-2">GIS & Agri-Software</h3>
+                    <p class="text-sm text-earth-600 leading-relaxed">
+                        Proficient in <strong>GIS/GPS precision farming</strong> tools, specialized agricultural software, and Microsoft Office Suite.
+                    </p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="skill-card bg-white p-6 rounded-xl border border-earth-200 shadow-sm hover:shadow-md transition" data-category="mgmt">
+                    <div class="w-10 h-10 rounded-lg bg-earth-100 text-earth-900 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="font-bold text-earth-900 mb-2">Technical Problem-Solving</h3>
+                    <p class="text-sm text-earth-600 leading-relaxed">
+                        Analytical troubleshooting and adaptive decision-making in complex field and technical environments.
+                    </p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="skill-card bg-white p-6 rounded-xl border border-earth-200 shadow-sm hover:shadow-md transition" data-category="mgmt">
+                    <div class="w-10 h-10 rounded-lg bg-earth-100 text-earth-900 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="font-bold text-earth-900 mb-2">Project & Report Writing</h3>
+                    <p class="text-sm text-earth-600 leading-relaxed">
+                        End-to-end project coordination, scientific documentation, and structured technical report writing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referees Section -->
+    <section id="referees" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl font-bold text-earth-900 mb-2">Professional & Academic Referees</h2>
+        <div class="w-16 h-1 bg-terracotta-500 mb-10"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Referee 1 -->
+            <div class="bg-white p-6 rounded-xl border border-earth-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 uppercase tracking-wider">Referee 01</span>
+                    <h3 class="font-serif text-xl font-bold text-earth-900 mt-1">Dr. Kundo Hundang</h3>
+                    <p class="text-sm text-earth-600 mt-1">Former Acting Director (2023–2026), UNRE Popondetta Campus</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-earth-100 space-y-2 text-sm">
+                    <a href="mailto:khundang@unre.ac.pg" class="flex items-center gap-2 text-earth-700 hover:text-terracotta-500 transition">
+                        <i class="fa-solid fa-envelope w-4"></i> khundang@unre.ac.pg
+                    </a>
+                    <a href="tel:+67573759028" class="flex items-center gap-2 text-earth-700 hover:text-terracotta-500 transition">
+                        <i class="fa-solid fa-phone w-4"></i> +675 7375 9028
+                    </a>
+                </div>
+            </div>
+
+            <!-- Referee 2 -->
+            <div class="bg-white p-6 rounded-xl border border-earth-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 uppercase tracking-wider">Referee 02</span>
+                    <h3 class="font-serif text-xl font-bold text-earth-900 mt-1">Mr. Robert Bola</h3>
+                    <p class="text-sm text-earth-600 mt-1">Strand Leader for Agriculture Technology, UNRE</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-earth-100 space-y-2 text-sm">
+                    <a href="mailto:abola@unre.ac.pg" class="flex items-center gap-2 text-earth-700 hover:text-terracotta-500 transition">
+                        <i class="fa-solid fa-envelope w-4"></i> abola@unre.ac.pg
+                    </a>
+                </div>
+            </div>
+
+            <!-- Referee 3 -->
+            <div class="bg-white p-6 rounded-xl border border-earth-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold text-terracotta-600 uppercase tracking-wider">Referee 03</span>
+                    <h3 class="font-serif text-xl font-bold text-earth-900 mt-1">Mr. Nael Samson</h3>
+                    <p class="text-sm text-earth-600 mt-1">Secretary, Trinity Lutheran Church, Towamo Congregation</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-earth-100 space-y-2 text-sm">
+                    <a href="tel:+67571029492" class="flex items-center gap-2 text-earth-700 hover:text-terracotta-500 transition">
+                        <i class="fa-solid fa-phone w-4"></i> +675 71029492
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-earth-900 text-earth-50 py-16 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center pb-12 border-b border-earth-800">
+                <div>
+                    <h2 class="font-serif text-3xl font-bold mb-3">Ready to Collaborate</h2>
+                    <p class="text-earth-200 max-w-md">
+                        Reach out for graduate opportunities, agricultural research collaborations, GIS mapping, or data analysis roles.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 md:justify-end">
+                    <a href="mailto:tackiedasen@gmail.com" class="bg-terracotta-500 hover:bg-terracotta-600 text-white px-6 py-3 rounded-lg font-medium transition text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i> Email Tackie
+                    </a>
+                    <a href="https://wa.me/67579202336" target="_blank" class="bg-earth-800 hover:bg-earth-700 border border-earth-600 text-white px-6 py-3 rounded-lg font-medium transition text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-400"></i> WhatsApp (+675 79202336)
+                    </a>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-earth-500">
+                <p>&copy; 2026 Tackie Opiang. All rights reserved.</p>
+                <button onclick="openCVModal()" class="mt-4 sm:mt-0 text-earth-200 hover:text-white underline">
+                    Open Official Curriculum Vitae Document
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-earth-900 text-white px-4 py-2.5 rounded-lg shadow-xl text-sm transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 border border-earth-700">
+        <i class="fa-solid fa-check text-green-400"></i>
+        <span id="toast-msg">Copied to clipboard!</span>
+    </div>
+
+    <!-- Attached CV Modal (View / Print / Download PDF) -->
+    <div id="cv-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden my-4">
+            
+            <!-- Modal Toolbar -->
+            <div class="bg-earth-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 no-print">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-pdf text-terracotta-500 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-sm">Tackie Opiang - Curriculum Vitae.pdf</h3>
+                        <p class="text-xs text-earth-200">Official Document Preview</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Note: Linking directly to your local PDF file if hosted together, plus Print/Save as PDF button -->
+                    <a href="Tackie Opiang - CV (Final).pdf" download class="bg-earth-700 hover:bg-earth-600 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download File
+                    </a>
+                    <button onclick="window.print()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-medium px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Print / Save as PDF
+                    </button>
+                    <button onclick="closeCVModal()" class="text-earth-200 hover:text-white p-1.5">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable CV Document Layout -->
+            <div id="printable-cv" class="p-8 sm:p-12 text-gray-800 bg-white">
+                <!-- Header -->
+                <div class="border-b-2 border-earth-900 pb-6 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-earth-900 uppercase">Tackie Opiang</h1>
+                        <p class="text-sm font-semibold tracking-widest text-terracotta-600 uppercase mt-1">Agriculture Technology Under-Graduate</p>
+                    </div>
+                    <div class="text-xs text-gray-600 space-y-1 sm:text-right">
+                        <p><strong>Phone / WhatsApp:</strong> +675 79202336</p>
+                        <p><strong>Email:</strong> tackiedasen@gmail.com</p>
+                    </div>
+                </div>
+
+                <!-- Two Column Body -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Left Sidebar -->
+                    <div class="space-y-6 border-r-0 md:border-r border-gray-200 pr-0 md:pr-6">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-3">Personal Details</h4>
+                            <ul class="text-xs space-y-2 text-gray-700">
+                                <li><strong>Date of Birth:</strong> 28th Dec 2003</li>
+                                <li><strong>Home Province:</strong> Morobe</li>
+                                <li><strong>Health:</strong> Young, strong and healthy</li>
+                                <li><strong>Criminal Records:</strong> No criminal records</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-3">Hobbies</h4>
+                            <ul class="text-xs space-y-1.5 text-gray-700 list-disc list-inside">
+                                <li>Reading</li>
+                                <li>Music Production</li>
+                                <li>Video Production and photo editing</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-3">Referees</h4>
+                            <div class="space-y-4 text-xs text-gray-700">
+                                <div>
+                                    <p class="font-bold text-gray-900">1. Dr. Kundo Hundang</p>
+                                    <p>Former Acting Director (2023 - 2026), UNRE Popondetta Campus</p>
+                                    <p class="text-gray-600">khundang@unre.ac.pg</p>
+                                    <p class="text-gray-600">Ph: +675 7375 9028</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900">2. Mr. Robert Bola</p>
+                                    <p>Strand leader for Agriculture Technology</p>
+                                    <p class="text-gray-600">abola@unre.ac.pg</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900">3. Mr. Nael Samson</p>
+                                    <p>Secretary, Trinity Lutheran Church, Towamo Congregation</p>
+                                    <p class="text-gray-600">Ph: +675 71029492</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Main Content -->
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-2">Personal Objective</h4>
+                            <p class="text-xs leading-relaxed text-gray-700">
+                                To apply my skills and talents to innovate, leave a lasting impact, and pursue a meaningful career in research and development and social innovation.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-3">Education</h4>
+                            <div class="space-y-3 text-xs text-gray-700">
+                                <div>
+                                    <div class="flex justify-between font-bold text-gray-900">
+                                        <span>University of Natural Resources and Environment (UNRE)</span>
+                                        <span>2025 – 2026</span>
+                                    </div>
+                                    <p>Vudal, East New Britain Campus — Continued Advanced Studies, 4th (Final Year) Agriculture Technology</p>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-bold text-gray-900">
+                                        <span>University of Natural Resources and Environment (UNRE)</span>
+                                        <span>2023 – 2025</span>
+                                    </div>
+                                    <p>Popondetta Campus</p>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-semibold text-gray-900">Higher Education Grade 12 Certificate</span>
+                                    <span>2022</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-semibold text-gray-900">Grade 10 Certificate</span>
+                                    <span>2020</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-2">Academic Performance</h4>
+                            <ul class="text-xs space-y-1.5 text-gray-700">
+                                <li><strong>Best Semester GPA:</strong> 4.7 (Semester 2, 2023)</li>
+                                <li><strong>Lowest Semester GPA:</strong> 3.6 (Semester 1, 2026)</li>
+                                <li><strong>Consistent Academic Standing:</strong> All Transcripts marked as "proceed". Was consistently among the top students in class.</li>
+                                <li><strong>Strong Performance In:</strong> ICT, GIS/GPS Precision Farming, Communication Skills, Mathematics, Physics and Research Methodology.</li>
+                                <li><strong>Final Year Project:</strong> <em>Screening Trinitario Cocoa (Theobroma cacao L.) Clones for Disease Resistance and Flavour Quality in East New Britain Province, Papua New Guinea.</em></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-earth-900 border-b border-gray-300 pb-1 mb-2">Skills</h4>
+                            <ul class="text-xs space-y-1.5 text-gray-700 list-disc list-inside">
+                                <li>Proficient in Computer Applications & Software (Microsoft Office Suite, specialized agricultural software)</li>
+                                <li>Data Analysis using Excel, Python and R</li>
+                                <li>Excellent Problem-Solving abilities in complex technical environments</li>
+                                <li>Project Management and technical report writing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Research Tabs Switcher
+        function switchResearchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.research-content').forEach(el => el.classList.add('hidden'));
+            // Reset all tab styles
+            document.querySelectorAll('.research-tab').forEach(el => {
+                el.classList.remove('border-terracotta-500', 'text-earth-900', 'font-semibold');
+                el.classList.add('border-transparent', 'text-earth-600');
+            });
+
+            // Show selected content and activate tab
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.remove('border-transparent', 'text-earth-600');
+            activeTab.classList.add('border-terracotta-500', 'text-earth-900', 'font-semibold');
+        }
+
+        // Skills Filter
+        function filterSkills(category) {
+            // Update active button state
+            document.querySelectorAll('.skill-filter').forEach(btn => {
+                btn.classList.remove('bg-earth-900', 'text-white');
+                btn.classList.add('bg-white', 'text-earth-700', 'border', 'border-earth-200');
+            });
+            event.target.classList.remove('bg-white', 'text-earth-700', 'border', 'border-earth-200');
+            event.target.classList.add('bg-earth-900', 'text-white');
+
+            // Show/Hide cards
+            document.querySelectorAll('.skill-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Copy Contact Info to Clipboard
+        function copyText(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-msg');
+                toastMsg.textContent = `Copied: ${text}`;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2500);
+            });
+        }
+
+        // CV Modal Controls
+        const cvModal = document.getElementById('cv-modal');
+        function openCVModal() {
+            cvModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCVModal() {
+            cvModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        // Close modal on outside click
+        cvModal.addEventListener('click', (e) => {
+            if (e.target === cvModal) closeCVModal();
+        });
+    </script>
+</body>
+</html>
